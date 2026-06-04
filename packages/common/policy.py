@@ -20,6 +20,12 @@ class PermissionPolicy:
         "conversion_attribution_windows",
     })
 
+    # ── L1 禁止写入的表（L1 只能写授权范围内的数据，不能写经营数据） ──
+    L1_FORBIDDEN_TABLES = frozenset({
+        "commerce_funnel_snapshots",
+        "conversion_attribution_windows",
+    })
+
     # ── 外部模式禁止出现的报告字段 ──
     EXTERNAL_FORBIDDEN_REPORT_FIELDS = frozenset({
         "order_count",           # 下单人数
@@ -55,9 +61,17 @@ class PermissionPolicy:
     # ── 写入权限检查 ──
 
     def can_write_table(self, table_name: str) -> bool:
-        """检查当前权限等级是否允许写入指定表。"""
+        """检查当前权限等级是否允许写入指定表。
+
+        L0: 禁止 commerce_funnel_snapshots, conversion_attribution_windows
+        L1: 禁止 commerce_funnel_snapshots, conversion_attribution_windows
+        L2/L3: 全部放行（raw_json 由 GLOBAL_FORBIDDEN_FIELDS 拦截）
+        """
         if self.monitoring_level == MonitoringLevel.L0:
             return table_name not in self.L0_FORBIDDEN_TABLES
+        if self.monitoring_level == MonitoringLevel.L1:
+            return table_name not in self.L1_FORBIDDEN_TABLES
+        # L2/L3 全部放行
         return True
 
     def can_write_commerce_data(self) -> bool:

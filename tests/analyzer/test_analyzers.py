@@ -95,6 +95,44 @@ class TestPermissionPolicy:
         assert policy.can_generate_purchase_intent() is False
 
 
+
+
+    # ── L1 权限测试 (B2) ──
+
+    def test_l1_cannot_write_commerce_funnel(self):
+        """L1 不能写入 commerce_funnel_snapshots。"""
+        policy = PermissionPolicy(
+            MonitoringLevel.L1, AnalysisMode.EXTERNAL_OBSERVATION
+        )
+        assert policy.can_write_table("commerce_funnel_snapshots") is False
+
+    def test_l1_cannot_write_attribution(self):
+        """L1 不能写入 conversion_attribution_windows。"""
+        policy = PermissionPolicy(
+            MonitoringLevel.L1, AnalysisMode.EXTERNAL_OBSERVATION
+        )
+        assert policy.can_write_table("conversion_attribution_windows") is False
+
+    def test_l1_can_write_metrics(self):
+        """L1 可以写入 live_metric_snapshots。"""
+        policy = PermissionPolicy(
+            MonitoringLevel.L1, AnalysisMode.EXTERNAL_OBSERVATION
+        )
+        assert policy.can_write_table("live_metric_snapshots") is True
+
+    def test_l1_can_write_comments(self):
+        """L1 可以写入 comment_events。"""
+        policy = PermissionPolicy(
+            MonitoringLevel.L1, AnalysisMode.EXTERNAL_OBSERVATION
+        )
+        assert policy.can_write_table("comment_events") is True
+
+    def test_l1_can_write_purchase_intent(self):
+        """L1 external_observation 模式可以写入 purchase_intent_windows。"""
+        policy = PermissionPolicy(
+            MonitoringLevel.L1, AnalysisMode.EXTERNAL_OBSERVATION
+        )
+        assert policy.can_write_table("purchase_intent_windows") is True
 class TestReportFieldFiltering:
     """报告字段过滤测试。"""
 

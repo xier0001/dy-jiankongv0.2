@@ -14,8 +14,11 @@ from packages.storage.models import (
     AudienceProfile,
 )
 from packages.storage.database import get_engine, get_session, init_db
+from packages.storage.secure_session import SecureSession, PermissionError
 
 __all__ = [
+    "SecureSession",
+    "PermissionError",
     "Base",
     "LiveRoom",
     "LiveSession",
