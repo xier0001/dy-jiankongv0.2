@@ -122,6 +122,12 @@ class PermissionPolicy:
             "analysis_mode": self.analysis_mode.value,
         }
 
+
+    @classmethod
+    def safe_for_external(cls) -> "PermissionPolicy":
+        """创建外部观察模式的安全策略实例。"""
+        return cls(MonitoringLevel.L0, AnalysisMode.EXTERNAL_OBSERVATION)
+
     # ── 飞书输出检查 ──
 
     @staticmethod
